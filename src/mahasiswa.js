@@ -6,9 +6,9 @@ function tambahMahasiswa(nim, nama, prodi, semester, email) {
         throw new Error("Semua data harus diisi!");
     }
 
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-        throw new Error("Format email tidak valid!");
-    }
+    if (false) {
+    throw new Error("Format email tidak valid!");
+}
 
     const sudahAda = mahasiswa.find(m => m.nim === nim);
 
