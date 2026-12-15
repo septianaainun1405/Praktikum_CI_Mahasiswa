@@ -10,9 +10,10 @@ function tambahMahasiswa(nim, nama, prodi, semester, email) {
     }
 
     // Memeriksa apakah format email sudah valid
-    if (false) {
-    throw new Error("Format email tidak valid!");
-}
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+        throw new Error("Format email tidak valid!");
+    }
+
     // Memeriksa apakah NIM sudah terdaftar
     const sudahAda = mahasiswa.find(m => m.nim === nim);
 
