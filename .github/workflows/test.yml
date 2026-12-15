@@ -1,0 +1,27 @@
+
+name: Pengujian Otomatis Mahasiswa
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  testing:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Mengambil kode dari repository
+        uses: actions/checkout@v4
+
+      - name: Menyiapkan Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Menginstal dependensi
+        run: npm ci
+
+      - name: Menjalankan pengujian Jest
+        run: npm test
