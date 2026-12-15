@@ -1,27 +1,34 @@
 
-name: Pengujian Otomatis Mahasiswa
+name: Pengujian Otomatis Mahasiswa # Nama workflow yang ditampilkan pada GitHub Actions
 
+# Menjalankan workflow ketika ada push atau pull request ke branch main
 on:
   push:
     branches: [main]
   pull_request:
     branches: [main]
 
+# Mengatur pekerjaan yang akan dijalankan
 jobs:
   testing:
+    # Menggunakan sistem operasi Ubuntu versi terbaru
     runs-on: ubuntu-latest
 
     steps:
+      # Mengambil kode program dari repository GitHub
       - name: Mengambil kode dari repository
         uses: actions/checkout@v4
 
+      # Menyiapkan lingkungan Node.js versi 20
       - name: Menyiapkan Node.js
         uses: actions/setup-node@v4
         with:
           node-version: 20
 
+      # Menginstal seluruh dependensi berdasarkan package-lock.json
       - name: Menginstal dependensi
         run: npm ci
 
+      # Menjalankan pengujian otomatis menggunakan Jest
       - name: Menjalankan pengujian Jest
         run: npm test
